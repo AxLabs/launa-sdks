@@ -1,3 +1,4 @@
+import type { CardPaymentConfig, CardPaymentStats } from "./card.js";
 export type Credentials =
   | { type: "apiKey"; apiKey: string }
   | { type: "jwt"; token: string };
@@ -361,6 +362,7 @@ export type AcceptOption = {
 };
 
 export type Endpoint = {
+  card_payment?: CardPaymentConfig;
   id: string;
   api_id: string;
   method: string;
@@ -381,6 +383,7 @@ export type Endpoint = {
 };
 
 export type CreateEndpointInput = {
+  card_payment?: CardPaymentConfig | null;
   method: string;
   path_pattern: string;
   description?: string;
@@ -505,6 +508,7 @@ export type DayFiatAmount = {
 };
 
 export type StatsOverview = {
+  card_payments?: CardPaymentStats;
   total_requests: number;
   payment_required: number;
   paid_requests: number;
@@ -524,6 +528,7 @@ export type StatsOverview = {
 };
 
 export type APIStats = {
+  card_payments?: CardPaymentStats;
   api_id: string;
   api_name?: string;
   total_requests: number;
